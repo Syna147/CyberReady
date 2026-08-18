@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>CyberReady</title>
+
+  <style>
+    :root {
+      --navy: #10211f;
+      --green: #0b6250;
+      --bright: #d9ff72;
+      --cream: #f7f4eb;
+      --white: #fffdf8;
+      --gray: #63716e;
+      --border: #d8ddd7;
+      --orange: #ef9959;
+      --red: #a64c2d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--navy);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    button,
+    select,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(100% - 32px, 900px);
+      margin: auto;
+    }
+
+    nav {
+      min-height: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .logo-box {
+      width: 38px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      background: var(--green);
+      color: var(--bright);
+      font-size: 11px;
+      font-weight: 900;
+      clip-path: polygon(
+        50% 0,
+        93% 17%,
+        86% 72%,
+        50% 100%,
+        14% 72%,
+        7% 17%
+      );
+    }
+
+    .privacy {
+      padding: 9px 13px;
+      border: 1px solid var(--border);
+      border-radius: 25px;
+      color: var(--gray);
+      background: rgba(255, 255, 255, 0.6);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .hero {
+      min-height: 580px;
+      padding: 85px 0 60px;
+    }
+
+    .eyebrow {
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "●";
+      margin-right: 8px;
+      color: var(--orange);
+    }
+
+    h1 {
+      margin: 24px 0 20px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(48px, 9vw, 82px);
+      font-weight: 500;
+      line-height: 0.98;
+      letter-spacing: -0.05em;
+    }
+
+    h1 em {
+      color: var(--green);
+      font-weight: 500;
+    }
+
+    .intro {
+      max-width: 600px;
+      color: var(--gray);
+      font-size: 19px;
+      line-height: 1.6;
+    }
+
+    .primary-button,
+    .secondary-button {
+      padding: 15px 20px;
+      border-radius: 6px;
+      font-weight: 800;
+    }
+
+    .primary-button {
+      border: none;
+      background: var(--green);
+      color: white;
+      box-shadow: 0 8px 20px rgba(11, 98, 80, 0.17);
+    }
+
+    .primary-button:hover {
+      background: #084d3f;
+      transform: translateY(-2px);
+    }
+
+    .secondary-button {
+      border: 1px solid #aebbb5;
+      background: transparent;
+      color: var(--navy);
+    }
+
+    .hero-buttons {
+      margin-top: 32px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .time-note {
+      color: var(--gray);
+      font-size: 13px;
+    }
+
+    .topics {
+      margin-top: 70px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--gray);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .how-it-works {
+      padding: 65px 0 80px;
+      border-top: 1px solid var(--border);
+    }
+
+    .small-heading {
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .steps {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .step {
+      min-height: 180px;
+      padding: 23px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+    }
+
+    .step-number {
+      color: var(--orange);
+      font-family: Georgia, serif;
+      font-style: italic;
+    }
+
+    .step h2 {
+      margin: 32px 0 9px;
+      font-family: Georgia, serif;
+      font-size: 22px;
+      font-weight: 500;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--gray);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .progress-information {
+      padding: 13px 0;
+      display: flex;
+      justify-content: space-between;
+      color: var(--gray);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background: #dfe3de;
+    }
+
+    .progress-bar {
+      width: 0;
+      height: 100%;
+      background: var(--orange);
+      transition: width 0.3s;
+    }
+
+    .challenge {
+      max-width: 720px;
+      padding: 45px 0 90px;
+    }
+
+    .time {
+      margin-bottom: 17px;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .time::before {
+      content: "●";
+      margin-right: 8px;
+      color: var(--orange);
+    }
+
+    .scenario-card {
+      padding: 32px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 10px 35px rgba(20, 45, 40, 0.06);
+    }
+
+    .channel {
+      color: var(--gray);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .scenario-card h2 {
+      margin: 18px 0;
+      font-family: Georgia, serif;
+      font-size: clamp(30px, 5vw, 43px);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+    }
+
+    .message {
+      padding: 20px;
+      background: #eef1eb;
+      border-left: 3px solid var(--orange);
+      border-radius: 0 8px 8px 0;
+      color: #354440;
+      line-height: 1.65;
+    }
+
+    .question-label {
+      margin: 27px 0 12px;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .choices {
+      display: grid;
+      gap: 9px;
+    }
+
+    .choice {
+      min-height: 53px;
+      padding: 10px 13px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: white;
+      color: var(--navy);
+      text-align: left;
+      font-weight: 700;
+    }
+
+    .choice:hover:not(:disabled) {
+      border-color: var(--green);
+      transform: translateX(2px);
+    }
+
+    .letter {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: #edf1eb;
+      border-radius: 4px;
+      color: var(--gray);
+      font-size: 11px;
+    }
+
+    .choice.correct {
+      border-color: #5da285;
+      background: #eaf7ef;
+    }
+
+    .choice.incorrect {
+      border-color: #d58d6c;
+      background: #fff0e7;
+    }
+
+    .feedback {
+      margin-top: 14px;
+      padding: 24px;
+      background: #edf7f0;
+      border: 1px solid #bdd4c8;
+      border-radius: 10px;
+    }
+
+    .feedback.wrong {
+      background: #fff4e6;
+      border-color: #e2c1a5;
+    }
+
+    .feedback h3 {
+      margin: 0 0 10px;
+      font-family: Georgia, serif;
+      font-size: 24px;
+      font-weight: 500;
+    }
+
+    .feedback p {
+      color: #42514d;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .clues {
+      margin: 15px 0 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .clue {
+      padding: 6px 9px;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 4px;
+      color: var(--gray);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .results {
+      padding: 65px 0 90px;
+      text-align: center;
+    }
+
+    .results h1 {
+      max-width: 700px;
+      margin: 20px auto 12px;
+      font-size: clamp(42px, 8vw, 66px);
+    }
+
+    .results-description {
+      color: var(--gray);
+    }
+
+    .score-grid {
+      max-width: 780px;
+      margin: 42px auto 28px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .score-card {
+      min-height: 150px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .score-card.after {
+      background: var(--green);
+      color: white;
+    }
+
+    .score-card.improvement {
+      background: var(--bright);
+    }
+
+    .score-label {
+      color: var(--gray);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .after .score-label {
+      color: #d9e9e3;
+    }
+
+    .score-value {
+      margin-top: 8px;
+      font-family: Georgia, serif;
+      font-size: 52px;
+    }
+
+    .result-code {
+      max-width: 500px;
+      margin: 20px auto;
+      padding: 17px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .result-code strong {
+      display: block;
+      margin-top: 5px;
+      font-size: 21px;
+      color: var(--green);
+    }
+
+    .result-buttons {
+      margin-top: 25px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .privacy-note {
+      max-width: 620px;
+      margin: 24px auto 0;
+      color: var(--gray);
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 700px) {
+      .privacy {
+        display: none;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 55px;
+      }
+
+      .hero-buttons {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .steps,
+      .score-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .scenario-card {
+        padding: 23px 17px;
+      }
+    }
+
+    @media print {
+      nav,
+      .result-buttons {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="container">
+    <div class="logo">
+      <span class="logo-box">CR</span>
+      <span>CyberReady</span>
+    </div>
+
+    <span class="privacy">No login. No personal data.</span>
+  </nav>
+
+  <!-- HOME -->
+  <main id="homeScreen">
+    <section class="hero container">
+      <div class="eyebrow">Interactive cyber-safety lab</div>
+
+      <h1>
+        Can you make it through
+        <em>one day online?</em>
+      </h1>
+
+      <p class="intro">
+        Make realistic cybersecurity decisions, investigate suspicious
+        messages, and learn how to protect your accounts.
+      </p>
+
+      <div class="hero-buttons">
+        <button class="primary-button" onclick="beginChallenge()">
+          Start the challenge →
+        </button>
+
+        <span class="time-note">Approximately 10–15 minutes</span>
+      </div>
+
+      <div class="topics">
+        <span>Phishing</span>
+        <span>•</span>
+        <span>QR scams</span>
+        <span>•</span>
+        <span>Job scams</span>
+        <span>•</span>
+        <span>MFA attacks</span>
+        <span>•</span>
+        <span>Password safety</span>
+      </div>
+    </section>
+
+    <section class="how-it-works container">
+      <div class="small-heading">How it works</div>
+
+      <div class="steps">
+        <article class="step">
+          <span class="step-number">01</span>
+          <h2>Check your instincts</h2>
+          <p>Complete a short baseline assessment before the training.</p>
+        </article>
+
+        <article class="step">
+          <span class="step-number">02</span>
+          <h2>Experience the threats</h2>
+          <p>Respond to eight situations students may encounter online.</p>
+        </article>
+
+        <article class="step">
+          <span class="step-number">03</span>
+          <h2>Measure your growth</h2>
+          <p>Complete a follow-up assessment and compare your results.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- QUESTIONS -->
+  <main id="challengeScreen" class="hidden">
+    <div class="progress-information container">
+      <span id="phaseName">Before check</span>
+      <span id="questionCount">1 / 4</span>
+    </div>
+
+    <div class="progress-track">
+      <div id="progressBar" class="progress-bar"></div>
+    </div>
+
+    <section class="challenge container">
+      <div id="scenarioTime" class="time"></div>
+
+      <article class="scenario-card">
+        <div id="channel" class="channel"></div>
+
+        <h2 id="scenarioTitle"></h2>
+
+        <div id="scenarioMessage" class="message"></div>
+
+        <p class="question-label">What would you do?</p>
+
+        <div id="choices" class="choices"></div>
+      </article>
+
+      <aside id="feedback" class="feedback hidden">
+        <h3 id="feedbackTitle"></h3>
+
+        <p id="feedbackText"></p>
+
+        <div id="clues" class="clues"></div>
+
+        <button class="primary-button" onclick="nextQuestion()">
+          Continue →
+        </button>
+      </aside>
+    </section>
+  </main>
+
+  <!-- RESULTS -->
+  <main id="resultsScreen" class="hidden">
+    <section class="results container">
+      <div class="small-heading">CyberReadiness report</div>
+
+      <h1 id="resultsHeading">You are ready to question the click.</h1>
+
+      <p class="results-description">
+        Here is how your threat-identification performance changed.
+      </p>
+
+      <div class="score-grid">
+        <div class="score-card">
+          <span class="score-label">Before training</span>
+          <span id="preScore" class="score-value">0/4</span>
+        </div>
+
+        <div class="score-card after">
+          <span class="score-label">After training</span>
+          <span id="postScore" class="score-value">0/4</span>
+        </div>
+
+        <div class="score-card improvement">
+          <span class="score-label">Improvement</span>
+          <span id="improvement" class="score-value">+0</span>
+        </div>
+      </div>
+
+      <div class="result-code">
+        Submit this anonymous result to your instructor:
+        <strong id="resultCode"></strong>
+      </div>
+
+      <div class="result-buttons">
+        <button class="primary-button" onclick="copyResult()">
+          Copy result
+        </button>
+
+        <a id="formButton" class="hidden" target="_blank">
+          <button class="secondary-button">
+            Submit anonymous result
+          </button>
+        </a>
+
+        <button class="secondary-button" onclick="restartChallenge()">
+          Try again
+        </button>
+      </div>
+
+      <p class="privacy-note">
+        CyberReady does not request names, emails, passwords, or account
+        information. Results remain in this browser unless the participant
+        voluntarily submits the anonymous result form.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    /*
+      After creating your anonymous Google Form, paste its link below.
+      Example:
+      const GOOGLE_FORM_URL = "https://forms.gle/your-form-link";
+    */
+
+    const GOOGLE_FORM_URL = "";
+
+    const preQuestions = [
+      {
+        time: "Before training",
+        channel: "Email",
+        title: "School account warning",
+        message:
+          "Your school account will close today. Sign in using the link below within 30 minutes.",
+        choices: [
+          "Open the link",
+          "Use the official school portal",
+          "Reply with my username"
+        ],
+        answer: 1,
+        explanation:
+          "Use a known school portal or contact IT directly. Unexpected login links can lead to fake websites.",
+        clues: [
+          "Urgent deadline",
+          "Unexpected login request",
+          "Unknown link"
+        ]
+      },
+
+      {
+        time: "Before training",
+        channel: "Phone notification",
+        title: "Unexpected approval request",
+        message:
+          "You receive several login approval notifications even though you are not signing in.",
+        choices: [
+          "Approve one to stop the notifications",
+          "Ignore everything",
+          "Deny them, change my password, and report it"
+        ],
+        answer: 2,
+        explanation:
+          "This may be an MFA-fatigue attack. Deny the requests and secure the account immediately.",
+        clues: [
+          "Repeated prompts",
+          "Unrequested login",
+          "Possible stolen password"
+        ]
+      },
+
+      {
+        time: "Before training",
+        channel: "QR code",
+        title: "Free school merchandise",
+        message:
+          "A hallway QR code promises free school merchandise if you sign in with your student account.",
+        choices: [
+          "Scan it and sign in",
+          "Confirm the offer with the school",
+          "Share it with friends"
+        ],
+        answer: 1,
+        explanation:
+          "QR codes conceal their destination. Verify the offer through an official school source.",
+        clues: [
+          "Hidden destination",
+          "Free reward",
+          "Requests school credentials"
+        ]
+      },
+
+      {
+        time: "Before training",
+        channel: "Social media",
+        title: "Message from a friend",
+        message:
+          "A friend sends: 'Is this you in this video?' followed by a shortened link.",
+        choices: [
+          "Open the link",
+          "Confirm with my friend another way",
+          "Forward the message"
+        ],
+        answer: 1,
+        explanation:
+          "Your friend's account may be compromised. Confirm through another communication method.",
+        clues: [
+          "Unexpected link",
+          "Emotional curiosity",
+          "Familiar account may be compromised"
+        ]
+      }
+    ];
+
+    const trainingQuestions = [
+      {
+        time: "8:03 AM",
+        channel: "School email",
+        title: "Password reset",
+        message:
+          "IT Support: Your student password expires today. Sign in at school-login-help.com immediately.",
+        choices: [
+          "Open the link",
+          "Visit the official school portal",
+          "Reply asking whether it is real"
+        ],
+        answer: 1,
+        explanation:
+          "Do not use unexpected links to access important accounts. Navigate to the official website yourself.",
+        clues: [
+          "Look-alike domain",
+          "Artificial urgency",
+          "Unexpected login request"
+        ]
+      },
+
+      {
+        time: "10:14 AM",
+        channel: "QR code",
+        title: "Cafeteria giveaway",
+        message:
+          "A sticker placed over the cafeteria menu QR code promises free lunch for a month.",
+        choices: [
+          "Scan the sticker",
+          "Report it and use the original menu",
+          "Share it with classmates"
+        ],
+        answer: 1,
+        explanation:
+          "Attackers can cover legitimate QR codes with malicious stickers. Report it rather than scanning.",
+        clues: [
+          "Sticker covers original",
+          "Prize creates excitement",
+          "Destination is invisible"
+        ]
+      },
+
+      {
+        time: "12:30 PM",
+        channel: "Email",
+        title: "Paid internship offer",
+        message:
+          "A recruiter offers you a job without an interview and sends a check for equipment. You must return the extra money.",
+        choices: [
+          "Deposit and return the extra money",
+          "Ask for a smaller check",
+          "Stop and verify the employer independently"
+        ],
+        answer: 2,
+        explanation:
+          "This is a fake-check scam. Real employers do not send excess money and demand repayment.",
+        clues: [
+          "No interview",
+          "Unexpected check",
+          "Request to return money"
+        ]
+      },
+
+      {
+        time: "3:47 PM",
+        channel: "Social media",
+        title: "Compromised friend",
+        message:
+          "Your friend sends an unusual shortened link and asks you to open it quickly.",
+        choices: [
+          "Open it because I know the sender",
+          "Confirm through another method",
+          "Send the link to someone else"
+        ],
+        answer: 1,
+        explanation:
+          "Recognizing the sender does not guarantee safety. Their account may have been compromised.",
+        clues: [
+          "Unusual behavior",
+          "Shortened link",
+          "Pressure to act"
+        ]
+      },
+
+      {
+        time: "6:12 PM",
+        channel: "Phone notification",
+        title: "MFA fatigue",
+        message:
+          "Six account-login approval requests appear on your phone within two minutes.",
+        choices: [
+          "Approve one",
+          "Deny them and secure the account",
+          "Turn off notifications"
+        ],
+        answer: 1,
+        explanation:
+          "Repeated login requests may mean someone already has your password and wants you to approve access.",
+        clues: [
+          "Repeated prompts",
+          "Unknown login attempt",
+          "Pressure through annoyance"
+        ]
+      },
+
+      {
+        time: "7:05 PM",
+        channel: "Text message",
+        title: "Package problem",
+        message:
+          "Your package is waiting. Pay a $0.30 redelivery fee at usps-redelivery.support.",
+        choices: [
+          "Pay the small fee",
+          "Check tracking in the official USPS app",
+          "Reply STOP"
+        ],
+        answer: 1,
+        explanation:
+          "Small charges can be used to steal payment-card information. Check through an official website or app.",
+        clues: [
+          "Look-alike address",
+          "Unexpected fee",
+          "Requests payment information"
+        ]
+      },
+
+      {
+        time: "8:42 PM",
+        channel: "Discord",
+        title: "Accidental report",
+        message:
+          "Someone claims they accidentally reported your account and tells you to contact a special support agent.",
+        choices: [
+          "Contact the agent",
+          "Use Discord's official support page",
+          "Change my account email as requested"
+        ],
+        answer: 1,
+        explanation:
+          "Platform employees will not ask you to transfer control of your account through unofficial messages.",
+        clues: [
+          "Fear of account loss",
+          "Unofficial support",
+          "Request to change account information"
+        ]
+      },
+
+      {
+        time: "9:21 PM",
+        channel: "Security alert",
+        title: "Reused password",
+        message:
+          "A gaming website reports a breach. You used the same password for the gaming site and your email.",
+        choices: [
+          "Change only the gaming password",
+          "Change both passwords and enable MFA",
+          "Wait to see what happens"
+        ],
+        answer: 1,
+        explanation:
+          "Attackers test stolen passwords on other websites. Both accounts need new, unique passwords.",
+        clues: [
+          "Confirmed breach",
+          "Reused password",
+          "Email controls account recovery"
+        ]
+      }
+    ];
+
+    const postQuestions = [
+      {
+        time: "After training",
+        channel: "Email",
+        title: "Scholarship notification",
+        message:
+          "You won a scholarship you do not remember entering. Sign in immediately to claim it.",
+        choices: [
+          "Use the provided link",
+          "Search for the organization independently",
+          "Reply with my information"
+        ],
+        answer: 1,
+        explanation:
+          "Verify unexpected opportunities through an independent, official source.",
+        clues: [
+          "Unexpected prize",
+          "Urgency",
+          "Requests account access"
+        ]
+      },
+
+      {
+        time: "After training",
+        channel: "Phone notification",
+        title: "Late-night login request",
+        message:
+          "A login approval request appears while your computer and phone are not being used.",
+        choices: [
+          "Approve it",
+          "Deny it and review account security",
+          "Ignore it permanently"
+        ],
+        answer: 1,
+        explanation:
+          "An unrequested login should be denied and investigated immediately.",
+        clues: [
+          "Unrequested access",
+          "Unknown location",
+          "Possible password theft"
+        ]
+      },
+
+      {
+        time: "After training",
+        channel: "QR code",
+        title: "Parking payment",
+        message:
+          "A QR-code sticker has been placed over the payment instructions on a parking meter.",
+        choices: [
+          "Scan the sticker",
+          "Use the official parking app or meter",
+          "Pay through the first website shown"
+        ],
+        answer: 1,
+        explanation:
+          "A sticker may redirect payments to an attacker. Use the official meter or verified application.",
+        clues: [
+          "Sticker covers instructions",
+          "Payment request",
+          "Hidden website"
+        ]
+      },
+
+      {
+        time: "After training",
+        channel: "Social media",
+        title: "Emergency request",
+        message:
+          "A relative's account asks you to send money immediately but refuses to speak by phone.",
+        choices: [
+          "Send the money",
+          "Verify through another contact method",
+          "Send account information instead"
+        ],
+        answer: 1,
+        explanation:
+          "Account impersonation often creates an emergency. Verify the person's identity another way.",
+        clues: [
+          "Emotional pressure",
+          "Refuses verification",
+          "Immediate money request"
+        ]
+      }
+    ];
+
+    let phase = "pre";
+    let questionIndex = 0;
+    let currentScore = 0;
+    let preScore = 0;
+    let postScore = 0;
+    let trainingScore = 0;
+    let answered = false;
+
+    function beginChallenge() {
+      phase = "pre";
+      questionIndex = 0;
+      currentScore = 0;
+
+      document.getElementById("homeScreen").classList.add("hidden");
+      document.getElementById("resultsScreen").classList.add("hidden");
+      document.getElementById("challengeScreen").classList.remove("hidden");
+
+      showQuestion();
+    }
+
+    function getQuestions() {
+      if (phase === "pre") {
+        return preQuestions;
+      }
+
+      if (phase === "training") {
+        return trainingQuestions;
+      }
+
+      return postQuestions;
+    }
+
+    function getPhaseName() {
+      if (phase === "pre") {
+        return "Before assessment";
+      }
+
+      if (phase === "training") {
+        return "A day online";
+      }
+
+      return "After assessment";
+    }
+
+    function showQuestion() {
+      answered = false;
+
+      const questions = getQuestions();
+      const question = questions[questionIndex];
+
+      document.getElementById("phaseName").textContent =
+        getPhaseName();
+
+      document.getElementById("questionCount").textContent =
+        `${questionIndex + 1} / ${questions.length}`;
+
+      document.getElementById("progressBar").style.width =
+        `${(questionIndex / questions.length) * 100}%`;
+
+      document.getElementById("scenarioTime").textContent =
+        question.time;
+
+      document.getElementById("channel").textContent =
+        question.channel;
+
+      document.getElementById("scenarioTitle").textContent =
+        question.title;
+
+      document.getElementById("scenarioMessage").textContent =
+        `"${question.message}"`;
+
+      document.getElementById("feedback").classList.add("hidden");
+
+      const choices = document.getElementById("choices");
+      choices.innerHTML = "";
+
+      question.choices.forEach((choiceText, index) => {
+        const button = document.createElement("button");
+
+        button.className = "choice";
+
+        button.innerHTML = `
+          <span class="letter">
+            ${String.fromCharCode(65 + index)}
+          </span>
+
+          <span>${choiceText}</span>
+        `;
+
+        button.onclick = function () {
+          selectAnswer(index, button);
+        };
+
+        choices.appendChild(button);
+      });
+
+      window.scrollTo(0, 0);
+    }
+
+    function selectAnswer(selectedIndex, selectedButton) {
+      if (answered) {
+        return;
+      }
+
+      answered = true;
+
+      const questions = getQuestions();
+      const question = questions[questionIndex];
+      const buttons = document.querySelectorAll(".choice");
+      const correct = selectedIndex === question.answer;
+
+      buttons.forEach(button => {
+        button.disabled = true;
+      });
+
+      if (correct) {
+        currentScore++;
+        selectedButton.classList.add("correct");
+      } else {
+        selectedButton.classList.add("incorrect");
+        buttons[question.answer].classList.add("correct");
+      }
+
+      const feedback = document.getElementById("feedback");
+
+      feedback.classList.remove("hidden");
+      feedback.classList.toggle("wrong", !correct);
+
+      document.getElementById("feedbackTitle").textContent =
+        correct ? "Good call." : "Let's inspect that.";
+
+      document.getElementById("feedbackText").textContent =
+        question.explanation;
+
+      const clues = document.getElementById("clues");
+      clues.innerHTML = "";
+
+      question.clues.forEach(clueText => {
+        const clue = document.createElement("span");
+
+        clue.className = "clue";
+        clue.textContent = clueText;
+
+        clues.appendChild(clue);
+      });
+
+      document.getElementById("progressBar").style.width =
+        `${((questionIndex + 1) / questions.length) * 100}%`;
+    }
+
+    function nextQuestion() {
+      const questions = getQuestions();
+
+      if (questionIndex < questions.length - 1) {
+        questionIndex++;
+        showQuestion();
+        return;
+      }
+
+      if (phase === "pre") {
+        preScore = currentScore;
+        phase = "training";
+      } else if (phase === "training") {
+        trainingScore = currentScore;
+        phase = "post";
+      } else {
+        postScore = currentScore;
+        displayResults();
+        return;
+      }
+
+      questionIndex = 0;
+      currentScore = 0;
+      showQuestion();
+    }
+
+    function displayResults() {
+      document.getElementById("challengeScreen").classList.add("hidden");
+      document.getElementById("resultsScreen").classList.remove("hidden");
+
+      const improvement = postScore - preScore;
+
+      document.getElementById("preScore").textContent =
+        `${preScore}/4`;
+
+      document.getElementById("postScore").textContent =
+        `${postScore}/4`;
+
+      document.getElementById("improvement").textContent =
+        improvement > 0 ? `+${improvement}` : `${improvement}`;
+
+      document.getElementById("resultCode").textContent =
+        `PRE-${preScore} | POST-${postScore} | TRAINING-${trainingScore}`;
+
+      if (postScore >= 3) {
+        document.getElementById("resultsHeading").textContent =
+          "You are ready to question the click.";
+      } else {
+        document.getElementById("resultsHeading").textContent =
+          "Your strongest defense is slowing down.";
+      }
+
+      if (GOOGLE_FORM_URL !== "") {
+        const formButton = document.getElementById("formButton");
+
+        formButton.href = GOOGLE_FORM_URL;
+        formButton.classList.remove("hidden");
+      }
+
+      window.scrollTo(0, 0);
+    }
+
+    function copyResult() {
+      const result =
+        document.getElementById("resultCode").textContent;
+
+      navigator.clipboard.writeText(result)
+        .then(() => {
+          alert("Anonymous result copied.");
+        })
+        .catch(() => {
+          alert(
+            "Copy this result manually: " + result
+          );
+        });
+    }
+
+    function restartChallenge() {
+      preScore = 0;
+      postScore = 0;
+      trainingScore = 0;
+      beginChallenge();
+    }
+  </script>
+</body>
+</html>
