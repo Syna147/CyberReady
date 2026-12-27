@@ -2172,6 +2172,36 @@
 
       const INBOX = [
         {
+          id: "voice-clone",
+          channel: "text",
+          topic: "scam",
+          verdict: "scam",
+          title: "A voicemail from “Mom”",
+          segs: [
+            {
+              zone: "from",
+              t: "Voicemail transcript · Unknown number",
+              f: "A family member calling from an unknown number is a common setup for voice-clone scams.",
+            },
+            { t: "Hi sweetie, it’s Mom. I lost my phone and I’m using a friend’s." },
+            {
+              t: "I’m stuck and need $300 right now for a tow.",
+              f: "An urgent money request is the core of the scam. AI can copy a voice from just a few seconds of video posted online.",
+            },
+            {
+              t: "Send it by Zelle to this number, not my usual account.",
+              f: "A new payment destination is a major red flag. Real family won’t mind you checking first.",
+            },
+            {
+              t: "Please don’t call Dad, I don’t want him to worry.",
+              f: "Asking you to keep it secret stops you from verifying with anyone else.",
+            },
+            { t: "Love you, bye." },
+          ],
+          lesson:
+            "Hang up and call your family member on the number you already have saved, or ask a question only they would know. Many families agree on a code word for emergencies.",
+        },
+        {
           id: "pw-expire",
           channel: "email",
           topic: "phish",
@@ -2679,7 +2709,7 @@
           label = "View my results →";
           action = "report";
         }
-        return `${state.demo ? `<div class="demo-bar" role="status"><span><strong>Demo mode is on.</strong> Every section is unlocked for exploring.</span>${btn("Turn off demo mode", "demo-off", "text-button")}</div>` : ""}<div class="eyebrow">Build your online instincts</div><h1>A safer day online<br>starts with <em>you.</em></h1><p class="lead">Learn to question a message, protect an account, and act when something goes wrong. Start with what you know. Leave with a plan.</p><div class="hero-card"><h2>${state.post ? "Your learning journey, saved." : state.pre ? "Keep building your skills." : "First, check your instincts."}</h2><p>${state.active ? "Your current round is saved. Pick up where you left off." : "16-question pre-test → 8 lessons → 16 practice questions → 16 harder post-test questions."}</p>${btn(label, action)}<p class="small">Plan for 25–40 minutes, plus optional videos. You can pause and return on this device.</p></div><div class="card promo"><div><span class="badge warm">New · game</span><h2>Scam Inbox</h2><p>Eight realistic emails, texts, and QR codes. Tap the red flags, call scam or safe, and beat your best score.${state.inboxBest ? ` Best: ${state.inboxBest}.` : ""}</p></div>${btn("Play Scam Inbox →", "inbox")}</div><div class="question-top"><span>YOUR PATH</span><span>${completed} / 4 stages complete</span></div><div class="progress"><div style="width:${completed * 25}%"></div></div><div class="path">${[
+        return `${state.demo ? `<div class="demo-bar" role="status"><span><strong>Demo mode is on.</strong> Every section is unlocked for exploring.</span>${btn("Turn off demo mode", "demo-off", "text-button")}</div>` : ""}<div class="eyebrow">Build your online instincts</div><h1>A safer day online<br>starts with <em>you.</em></h1><p class="lead">Learn to question a message, protect an account, and act when something goes wrong. Start with what you know. Leave with a plan.</p><div class="hero-card"><h2>${state.post ? "Your learning journey, saved." : state.pre ? "Keep building your skills." : "First, check your instincts."}</h2><p>${state.active ? "Your current round is saved. Pick up where you left off." : "16-question pre-test → 8 lessons → 16 practice questions → 16 harder post-test questions."}</p>${btn(label, action)}<p class="small">Plan for 25–40 minutes, plus optional videos. You can pause and return on this device.</p></div><div class="card promo"><div><span class="badge warm">New · game</span><h2>Scam Inbox</h2><p>Nine realistic emails, texts, voicemails, and QR codes. Tap the red flags, call scam or safe, and beat your best score.${state.inboxBest ? ` Best: ${state.inboxBest}.` : ""}</p></div>${btn("Play Scam Inbox →", "inbox")}</div><div class="question-top"><span>YOUR PATH</span><span>${completed} / 4 stages complete</span></div><div class="progress"><div style="width:${completed * 25}%"></div></div><div class="path">${[
           [
             "01",
             "Assess",
